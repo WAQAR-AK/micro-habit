@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Micro‑Habit Coach</title>
+  <meta name="description" content="One tiny habit per day. Track streaks and compounding progress. Offline-first PWA." />
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./assets/app.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script defer src="./assets/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="branding">
+      <span class="logo">💧</span>
+      <div>
+        <h1>Micro‑Habit Coach</h1>
+        <p class="tag">One tiny habit a day → big change</p>
+      </div>
+    </div>
+    <button id="btnInstall" class="btn secondary" hidden>Install App</button>
+  </header>
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <h2>Today’s Tiny Habit</h2>
+        <div class="date" id="todayDate"></div>
+      </div>
+      <div id="habitBox" class="habit-box">
+        <div class="habit-title" id="habitTitle">Loading…</div>
+        <div class="habit-desc" id="habitDesc"></div>
+        <div class="habit-tags" id="habitTags"></div>
+        <div class="habit-actions">
+          <button id="btnDone" class="btn primary">Mark Done ✅</button>
+          <button id="btnSkip" class="btn ghost">New Suggestion ↻</button>
+        </div>
+        <div class="tip" id="nudge"></div>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <h3>Streak & Score</h3>
+        <div class="stats">
+          <div><div class="stat-val" id="streakVal">0</div><div class="stat-label">Day Streak</div></div>
+          <div><div class="stat-val" id="totalVal">0</div><div class="stat-label">Total Done</div></div>
+          <div><div class="stat-val" id="scoreVal">0</div><div class="stat-label">Compounding Score</div></div>
+        </div>
+        <canvas id="progressChart" height="140"></canvas>
+      </div>
+      <div class="card">
+        <h3>Preferences</h3>
+        <div class="prefs">
+          <label><input type="checkbox" class="pref" value="focus" checked> Focus</label>
+          <label><input type="checkbox" class="pref" value="fitness" checked> Fitness</label>
+          <label><input type="checkbox" class="pref" value="mindfulness" checked> Mindfulness</label>
+          <label><input type="checkbox" class="pref" value="learning" checked> Learning</label>
+          <label><input type="checkbox" class="pref" value="relationships" checked> Relationships</label>
+        </div>
+        <div class="reminder">
+          <label>Daily reminder (local): <input id="reminderTime" type="time"></label>
+          <button id="btnSaveReminder" class="btn">Save Reminder</button>
+        </div>
+        <div class="notif">
+          <button id="btnNotify" class="btn">Enable Notifications</button>
+          <small class="muted">Android Chrome supports web notifications. iOS support varies.</small>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <h3>History</h3>
+      <ul id="historyList" class="history"></ul>
+    </section>
+  </main>
+  <footer class="app-footer">Made for you • Offline‑first • Privacy by design</footer>
+</body>
+</html>
